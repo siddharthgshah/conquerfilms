@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Conquer Fear: the 7-day workbook</title>
+<meta name="description" content="One fear. Seven days. Fifteen minutes a day. The workbook from the film The Same Room.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Conquer Fear: one fear, seven days">
+<meta property="og:description" content="Pick the one thing you keep avoiding. Give it 15 minutes a day. Day 7 is the day you walk in.">
+<meta property="og:url" content="https://conquerfilms.in/">
+<meta property="og:image" content="https://conquerfilms.in/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://conquerfilms.in/">
+<meta name="theme-color" content="#000000">
+<link rel="preload" as="image" href="assets/cover.jpg">
+<style>
+@font-face{font-family:Inter;src:url(assets/inter-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(assets/inter-latin-ext.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bodoni Moda";src:url(assets/bodoni-moda-400-900-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+/* THE CONQUER PAGE STANDARD (ours, taken from the film; the bar is "Apple in a world of Androids")
+   1. Night to light: the page opens in the dark and ends in ivory, like the film's CONQUER card.
+   2. Light is the only thing that moves: the phone screen wakes, the chosen pack is lit. Nothing slides in, drifts or sparkles.
+   3. One typeface for every word (Inter). One mark: CONQUER in Bodoni, the film's own card.
+   4. Gold is a signal, not a finish: flat, never a gradient; only the mark, small labels, the one action and the chosen option.
+   5. Space separates ideas, not lines and boxes. A box means a thing you can tap or the product itself.
+   6. The product leads: the workbook on a phone, real pages, film pictures. No stock, no icons for decoration.
+   7. Short, plain words. Real prices, real pages, one question before paying. No tricks. */
+:root{--bg:#000;--tile:#111114;--tile-hi:#1b1b1f;--page:#0b0d17;--text:#f5f5f7;--text2:#a1a1a6;--text3:#6e6e73;--hair:rgba(255,255,255,.13);--gold:#d9ae5e;--gold-hi:#e9c47f;--ink:#1d1d1f;--ivory:#f5f0e4;--ivory-text:#1d1d1f;--ivory-2:#6e6a60;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--w:min(100vw,480px);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--bg);scroll-behavior:smooth}
+body{max-width:480px;margin:0 auto;background:var(--bg);color:var(--text);font:400 17px/1.47 var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:6px}
+.pad{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-weight:650;text-wrap:balance}
+h2{font-size:34px;line-height:1.09;letter-spacing:-.028em}
+h2 .dim{color:var(--text2)}
+.sec{padding-top:112px;text-align:center}
+.sec>p,.lede{margin-top:14px;color:var(--text2);text-wrap:pretty}
+.mark{font:700 12px/1 "Bodoni Moda",Didot,"Times New Roman",serif;letter-spacing:.5em;text-indent:.5em;color:var(--gold)}
+
+/* buttons: one shape (14px corners), flat gold, the price inside */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 26px;border-radius:14px;background:var(--gold);color:var(--ink);font-size:17px;font-weight:600;letter-spacing:-.01em;transition:background .2s ease,transform .12s ease}
+.btn:hover{background:var(--gold-hi)}
+.btn:active{transform:scale(.98)}
+.btn.wide{display:flex;width:100%}
+.fine{margin-top:14px;font-size:14px;line-height:1.43;color:var(--text3)}
+
+/* first screen: the name, the promise, one action, then the workbook itself on a phone */
+.hero{text-align:center;padding-top:calc(22px + env(safe-area-inset-top,0px))}
+.hero .eyebrow{margin-top:44px;font-size:15px;font-weight:600;color:var(--gold)}
+h1{margin-top:8px;font-size:clamp(44px,calc(var(--w)*.128),64px);line-height:1.02;letter-spacing:-.036em}
+.hero .lead{margin-top:6px;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.hero .promise{margin:14px auto 0;max-width:330px;color:var(--text2);text-wrap:balance}
+.hero .btn{margin-top:26px;min-width:220px}
+.stage{position:relative;margin-top:44px;height:calc(var(--w)*1.24);overflow:hidden}
+.glow{position:absolute;left:50%;top:8%;width:150%;height:92%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(230,190,110,.28),rgba(230,190,110,.08) 55%,rgba(0,0,0,0) 100%)}
+.phone{position:absolute;left:50%;top:0;width:calc(var(--w)*.6);transform:translateX(-50%);padding:9px;border-radius:calc(var(--w)*.105);background:#1c1c1e;box-shadow:inset 0 0 0 1px #3a3a3c,inset 0 0 0 3px #0a0a0b,0 40px 80px -30px rgba(0,0,0,.9)}
+.screen{position:relative;border-radius:calc(var(--w)*.085);overflow:hidden;background:var(--page);aspect-ratio:9/16}
+.screen img{width:100%;height:100%;object-fit:cover}
+.island{position:absolute;left:50%;top:18px;width:27%;height:20px;transform:translateX(-50%);border-radius:12px;background:#000}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(0,0,0,0),var(--bg) 92%)}
+
+/* how a day works: three numbers, no boxes */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.stats b{display:block;white-space:nowrap;font-size:clamp(26px,calc(var(--w)*.076),34px);font-weight:650;line-height:1;letter-spacing:-.03em;font-feature-settings:"tnum"}
+.stats span{display:block;margin-top:10px;font-size:14px;line-height:1.43;color:var(--text2)}
+
+/* one real answer, on the workbook's own page colour */
+.answer{margin-top:36px;padding:22px 18px;border-radius:22px;background:var(--page)}
+.answer img{width:100%}
+
+/* seven days: film pictures, tap to read the real pages */
+.rail{display:flex;gap:12px;margin-top:36px;padding:0 max(24px,env(safe-area-inset-left,0px)) 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;-webkit-overflow-scrolling:touch;scrollbar-width:none;text-align:left}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:none;display:block;width:80%;border-radius:22px;overflow:hidden;background:var(--tile);scroll-snap-align:start;text-align:left;transition:transform .12s ease,background .2s ease}
+.card:hover{background:var(--tile-hi)}
+.card:active{transform:scale(.985)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card .c{display:block;padding:18px 20px 22px}
+.card i{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--gold)}
+.card strong{display:block;margin-top:6px;font-size:21px;font-weight:650;line-height:1.19;letter-spacing:-.02em}
+.card .c>span{display:block;margin-top:6px;font-size:15px;line-height:1.4;color:var(--text2)}
+.card em{display:block;margin-top:14px;font-style:normal;font-size:14px;font-weight:500;color:var(--text)}
+.rail-end{flex:none;width:1px}
+
+/* outcomes */
+.ticks{display:inline-block;margin-top:30px;list-style:none;text-align:left}
+.ticks li{position:relative;padding:0 0 14px 32px;font-size:19px;line-height:1.37;letter-spacing:-.015em}
+.ticks li::before{content:"";position:absolute;left:5px;top:6px;width:7px;height:13px;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(40deg)}
+
+/* the film's real-look finale, once */
+.stand{padding-top:112px}
+.stand img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:8% 50%}
+.stand .pad{text-align:center}
+.stand blockquote{margin-top:30px;font-size:30px;font-weight:650;line-height:1.13;letter-spacing:-.026em;text-wrap:balance}
+.stand .who{margin-top:12px;font-size:15px;font-weight:600;color:var(--gold)}
+.stand .pad>p:last-child{margin-top:14px;color:var(--text2);text-wrap:pretty}
+
+/* the two packs: the files themselves, the chosen pack lit, two rows, one button */
+#box{margin-top:36px;text-align:left}
+.packs{display:flex;justify-content:center;gap:14px;padding:30px 0 28px;border-radius:22px;background:var(--tile)}
+.packs img{width:34%;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 20px 36px -18px #000;transition:filter .5s ease}
+.packs img.off{filter:brightness(.24)}
+.ways{display:grid;gap:10px;margin-top:14px}
+.way{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;width:100%;padding:17px 18px 18px;border-radius:14px;box-shadow:inset 0 0 0 1px #424245;text-align:left;transition:box-shadow .2s ease}
+.way .wl{display:block;min-width:0}
+.way i{display:block;margin-bottom:4px;font-style:normal;font-size:12px;font-weight:600;color:var(--gold)}
+.way strong{display:block;font-size:17px;font-weight:600}
+.way .wl>span{display:block;margin-top:3px;font-size:14px;line-height:1.43;color:var(--text2)}
+.way b{flex:none;font-size:17px;font-weight:600;font-feature-settings:"tnum"}
+.way[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--gold)}
+#way-go{margin-top:18px}
+#box+.fine{margin-top:16px;text-align:center}
+.msg{margin-top:12px;font-size:15px;color:var(--gold-hi);text-align:center}
+.msg:empty{display:none}
+.where{margin-top:6px;text-align:center}
+.where button{min-height:44px;font-size:14px;color:var(--gold)}
+
+/* questions */
+.qa{margin-top:30px;border-top:1px solid var(--hair);text-align:left}
+.q{border-bottom:1px solid var(--hair)}
+.q summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:17px 0;list-style:none;cursor:pointer;font-size:17px;font-weight:600}
+.q summary::-webkit-details-marker{display:none}
+.q p{padding:0 32px 20px 0;color:var(--text2)}
+.pm{position:relative;flex:none;width:14px;height:14px}
+.pm::before,.pm::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;border-radius:1px;background:var(--text2);transition:transform .25s ease}
+.pm::after{transform:rotate(90deg)}
+[open]>summary .pm::after{transform:rotate(0)}
+
+/* the close: ivory, like the film's CONQUER card */
+.last{margin-top:112px;padding-top:96px;padding-bottom:84px;background:var(--ivory);color:var(--ivory-text);text-align:center}
+.last .mark{font-size:14px;color:#a8802f}
+.last h2{margin-top:26px;font-size:clamp(52px,calc(var(--w)*.15),72px);line-height:1;letter-spacing:-.04em}
+.last>p{margin-top:12px;color:var(--ivory-2)}
+.last .btn{margin-top:28px;min-width:220px;background:var(--ink);color:var(--text)}
+.last .btn:hover{background:#2c2c2f}
+.last :focus-visible,footer :focus-visible{outline-color:var(--ink)}
+footer{padding-top:24px;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(29,29,31,.12);background:var(--ivory);font-size:12.5px;line-height:1.5;color:var(--ivory-2);text-align:center}
+footer p+p{margin-top:8px}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:0 22px;margin-top:6px}
+footer nav a{display:inline-block;padding:13px 0;color:var(--ivory-text)}
+footer p a{color:var(--ivory-text);text-decoration:underline;text-underline-offset:3px}
+
+/* the bar: frosted, at the top, once the first button has scrolled away */
+.bar{position:fixed;z-index:10;left:50%;top:0;width:min(100%,480px);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:calc(8px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 8px max(20px,env(safe-area-inset-left,0px));background:rgba(22,22,24,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hair);transform:translate(-50%,-105%);visibility:hidden;transition:transform .3s ease,visibility 0s .3s}
+.bar.on{transform:translate(-50%,0);visibility:visible;transition:transform .3s ease}
+.bar strong{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.bar .btn{min-height:40px;padding:0 14px;border-radius:10px;font-size:14px}
+
+/* a day's pages, opened large */
+.zoom{inset:0;width:min(100%,480px);max-width:none;height:100%;max-height:none;margin:0 auto;padding:0;border:0;background:var(--bg);overflow-y:auto}
+.zoom::backdrop{background:var(--bg)}
+.zoom .pg{display:grid;gap:10px;padding-bottom:40px}
+.zoom .x{position:fixed;z-index:2;top:calc(12px + env(safe-area-inset-top,0px));right:max(14px,calc(50% - 226px));width:36px;height:36px;border-radius:50%;background:rgba(40,40,44,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--text);font-size:22px;line-height:36px;text-align:center}
+
+/* the one question before paying: a sheet from the bottom, both answers full width */
+.sheet{position:fixed;inset:auto 0 0 0;width:min(100%,480px);max-width:none;margin:0 auto;padding:12px 24px calc(24px + env(safe-area-inset-bottom,0px));border:0;border-radius:22px 22px 0 0;background:#1c1c1e;color:var(--text);text-align:center}
+.sheet::backdrop{background:rgba(0,0,0,.6)}
+.grab{display:block;width:36px;height:5px;margin:0 auto;border-radius:3px;background:#48484a}
+.sheet h3{margin-top:24px;font-size:24px;line-height:1.17;letter-spacing:-.022em}
+.sheet h3:focus{outline:0}
+.sheet p{margin:10px auto 0;max-width:330px;color:var(--text2);text-wrap:balance}
+.sheet .two{display:grid;gap:10px;margin-top:24px}
+.sheet .no{min-height:52px;border-radius:14px;background:#2c2c2e;font-size:17px;font-weight:600;color:var(--text)}
+.sheet .x{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:#2c2c2e;color:var(--text2);font-size:19px;line-height:30px}
+
+@media (prefers-reduced-motion:no-preference){
+  .screen img{animation:wake 1.4s .25s ease-out both}
+  .glow{animation:rise 2s .5s ease-out both}
+  .sheet[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
+}
+@keyframes wake{from{filter:brightness(0)}}
+@keyframes rise{from{opacity:0}}
+@keyframes up{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar,.bar.on,.pm::before,.pm::after,.packs img,.way,.btn,.card{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="mark">CONQUER</div>
+  <div class="pad">
+    <p class="eyebrow">From the film “The Same Room”</p>
+    <h1>Conquer Fear</h1>
+    <p class="lead">The 7-day workbook.</p>
+    <p class="promise">Pick the one thing you keep avoiding. Give it 15 minutes a day. Day 7 is the day you walk in.</p>
+    <button class="btn" data-ask>Get it for <span data-p="guide">₹99</span></button>
+    <p class="fine"><span data-how>One payment by UPI.</span> Instant download. <a href="#inside">Look inside</a></p>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="glow"></div>
+    <div class="phone"><div class="screen"><img src="assets/cover.jpg" width="720" height="1280" alt=""></div><i class="island"></i></div>
+  </div>
+</header>
+
+<section class="sec pad">
+  <h2>The film explains it. <span class="dim">The workbook makes you do it.</span></h2>
+  <div class="stats">
+    <div><b>2 min</b><span>Read one idea from the film.</span></div>
+    <div><b>10 min</b><span>Write in any notebook.</span></div>
+    <div><b>1 step</b><span>Out in the real world, the same day.</span></div>
+  </div>
+</section>
+
+<section class="sec pad">
+  <h2>Every question shows you what an answer looks like.</h2>
+  <p>These are example answers from day 1. Yours go in your notebook.</p>
+  <div class="answer"><img src="assets/peel.jpg" width="960" height="912" loading="lazy" alt="Day 1 asks: is it the person? Is it the situation? Then what is the picture? A handwritten example answer sits under each question."></div>
+</section>
+
+<section class="sec" id="inside">
+  <div class="pad">
+    <h2>Look inside</h2>
+    <p class="lede">Tap a day to read its real pages.</p>
+  </div>
+  <div class="rail" tabindex="0" aria-label="The seven days">
+    <button class="card" type="button" data-pages="assets/day1_a.jpg assets/day1_b.jpg"><img src="assets/d1.jpg" width="720" height="540" loading="lazy" alt="Two figures on a street at night"><span class="c"><i>Day 1</i><strong>It was never him</strong><span>Catch the picture your fear is showing you.</span><em>The step: catch one live.</em></span></button>
+    <button class="card" type="button" data-pages="assets/day2_a.jpg assets/day2_b.jpg"><img src="assets/d2.jpg" width="720" height="540" loading="lazy" alt="A paper figure inside a hospital scanner"><span class="c"><i>Day 2</i><strong>Three doors</strong><span>Sort ten fears. Keep the one that costs you most.</span><em>The step: name the door.</em></span></button>
+    <button class="card" type="button" data-pages="assets/day3_a.jpg assets/day3_b.jpg"><img src="assets/d3.jpg" width="720" height="540" loading="lazy" alt="Arjuna sitting on the floor of his chariot beside Krishna"><span class="c"><i>Day 3</i><strong>The archer on the floor</strong><span>Find the exit you always take.</span><em>The step: see the exit.</em></span></button>
+    <button class="card" type="button" data-pages="assets/day4_a.jpg assets/day4_b.jpg"><img src="assets/d4.jpg" width="720" height="540" loading="lazy" alt="A long boardroom table, one figure standing at the far end"><span class="c"><i>Day 4</i><strong>The same room</strong><span>Trace it back to where it began.</span><em>The step: stand at the door.</em></span></button>
+    <button class="card" type="button" data-pages="assets/day5_a.jpg assets/day5_b.jpg"><img src="assets/d5.jpg" width="720" height="540" loading="lazy" alt="A brass school bell on a wall"><span class="c"><i>Day 5</i><strong>The bell</strong><span>Stay with the alarm for ten seconds.</span><em>The step: ten seconds.</em></span></button>
+    <button class="card" type="button" data-pages="assets/day6_a.jpg assets/day6_b.jpg"><img src="assets/d6.jpg" width="720" height="540" loading="lazy" alt="Krishna speaking to Arjuna in the chariot"><span class="c"><i>Day 6</i><strong>The action</strong><span>Split what is yours to do from what is not.</span><em>The step: the first rep.</em></span></button>
+    <button class="card" type="button" data-pages="assets/day7_a.jpg assets/day7_b.jpg"><img src="assets/d7.jpg" width="720" height="540" loading="lazy" alt="A gold coin marked Confidence"><span class="c"><i>Day 7</i><strong>The coin</strong><span>How fear turns into the thing you’ve been chasing.</span><em>The step: walk in.</em></span></button>
+    <span class="rail-end" aria-hidden="true"></span>
+  </div>
+</section>
+
+<section class="sec pad">
+  <h2>If you do the work</h2>
+  <ul class="ticks">
+    <li>Your one fear, named in a single line.</li>
+    <li>The exit you always take, written down.</li>
+    <li>The first real step, done and dated.</li>
+  </ul>
+  <p>It works only if you do the writing and the step.</p>
+</section>
+
+<section class="stand">
+  <img src="assets/stand.jpg" width="1570" height="803" loading="lazy" alt="Arjuna at full draw on the battlefield, in the film’s final scene">
+  <div class="pad">
+    <blockquote>“Therefore, stand up, Arjuna. Resolve to fight.”</blockquote>
+    <p class="who">Krishna to Arjuna, Bhagavad Gita 2.37</p>
+    <p>On that battlefield, Arjuna stood up. He picked up his bow. Not because he was sure he’d win. Because he finally understood what the moment was for.</p>
+  </div>
+</section>
+
+<!-- Buyers' words go here once there are real ones: their own sentences and first names. Never invented ones. -->
+
+<section class="sec pad" id="offer">
+  <h2>You have already paid more than <span data-p="guide">₹99</span> for this fear.</h2>
+  <p>The call you did not make. The work you did not show. The room you did not walk into.</p>
+  <div id="box">
+    <div class="packs" aria-hidden="true">
+      <img src="assets/book.jpg" width="420" height="746" loading="lazy" alt="">
+      <img id="pk-more" src="assets/steps.jpg" width="420" height="746" loading="lazy" alt="">
+    </div>
+    <div class="ways" role="radiogroup" aria-label="Choose your pack">
+      <button class="way" type="button" role="radio" aria-checked="false" data-way="guide"><span class="wl"><strong>7 days</strong><span>The workbook. 49 phone-size pages.</span></span><b data-p="guide">₹99</b></button>
+      <button class="way" type="button" role="radio" aria-checked="true" data-way="both"><span class="wl"><i>Recommended</i><strong>30 days</strong><span>The workbook, plus “The next 30 days”: ten steps you write yourself, one a day for 30 days.</span></span><b data-p="both">₹149</b></button>
+    </div>
+    <button class="btn wide" type="button" id="way-go"><span id="way-l">Get 30 days for</span> <span id="way-p">₹149</span></button>
+  </div>
+  <p class="fine"><span data-how>One payment by UPI.</span> The download link reaches your email as soon as you pay.</p>
+  <p class="msg" id="msg" role="status"></p>
+  <p class="where"><button id="cur" type="button"></button></p>
+</section>
+
+<section class="sec pad">
+  <h2>Questions</h2>
+  <div class="qa">
+    <details class="q"><summary>How do I get it?<span class="pm"></span></summary><p>You pay on Topmate, our checkout partner. The download link reaches your email as soon as you pay. Save the files to your phone.</p></details>
+    <details class="q"><summary>Do I have to print anything?<span class="pm"></span></summary><p>No. You read on your phone and write in any notebook.</p></details>
+    <details class="q"><summary>Where do the ideas come from?<span class="pm"></span></summary><p>From the film, which draws on the Bhagavad Gita and two published studies. The last page of the workbook names them and says what they did and did not find.</p></details>
+    <details class="q"><summary>Can I get a refund?<span class="pm"></span></summary><p>No. It is a digital file, so all sales are final. If your file does not arrive or will not open, write to us and we will fix it.</p></details>
+    <details class="q"><summary>Is this therapy?<span class="pm"></span></summary><p>No. It is a self-help workbook for the fears that keep you small, not the ones that keep you safe. If fear or anxiety is running your life, please see a doctor or a mental-health professional.</p></details>
+  </div>
+</section>
+
+<section class="last pad">
+  <p class="mark">CONQUER</p>
+  <h2>Walk in.</h2>
+  <p>Seven days. Fifteen minutes a day.</p>
+  <button class="btn" data-ask>Get it for <span data-p="guide">₹99</span></button>
+</section>
+
+<footer class="pad">
+  <p>Help and complaints: <a href="mailto:conquerfilms.official@gmail.com">conquerfilms.official@gmail.com</a>. We reply within 48 hours.</p>
+  <p>Conquer Fear is a self-help workbook. It is not therapy, medical advice or treatment, and results depend on your own work.</p>
+  <nav><a href="refunds.html">Refunds</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
+</footer>
+
+<div class="bar" id="bar">
+  <strong>Conquer Fear</strong>
+  <button class="btn" data-ask tabindex="-1">Get it <span data-p="guide">₹99</span></button>
+</div>
+
+<dialog class="zoom" id="zoom" aria-label="Pages from the workbook"><button class="x" type="button" aria-label="Close">×</button><div class="pg"></div></dialog>
+
+<dialog class="sheet" id="ask" aria-labelledby="ask-t">
+  <i class="grab" aria-hidden="true"></i>
+  <button class="x" type="button" data-close aria-label="Close">×</button>
+  <h3 id="ask-t" tabindex="-1" autofocus>Add the next 30 days?</h3>
+  <p><span data-p="more">₹50</span> more. You write ten steps of your own, easiest first, and take one a day for 30 days.</p>
+  <div class="two">
+    <button class="btn wide" type="button" data-pay="both">Yes, get both for <span data-p="both">₹149</span></button>
+    <button class="no" type="button" data-pay="guide">No, just the workbook for <span data-p="guide">₹99</span></button>
+  </div>
+</dialog>
+
+<script>
+// PRICES AND PAY LINKS: change them here and nowhere else.
+// inr is shown to visitors in India, usd to everyone else.
+// The dollar figures are round on purpose: Topmate has no fixed dollar price. It charges a percentage of the rupee price
+// in the buyer's own currency (set on each product under Advanced > Country based pricing: 470% and 500%).
+// guide = the 7-day workbook, both = workbook + “The next 30 days”, more = both minus guide.
+// "pay" holds the checkout link for each pack.
+const SHOP={
+  inr:{guide:"₹99",  both:"₹149",  more:"₹50", how:"One payment by UPI.",  pay:{guide:"https://topmate.io/conquer_films/2432281",both:"https://topmate.io/conquer_films/2432284"}},
+  usd:{guide:"$5",    both:"$8",    more:"$3",  how:"One payment by card, charged in your currency at about this price.", pay:{guide:"https://topmate.io/conquer_films/2432281",both:"https://topmate.io/conquer_films/2432284"}}};
+
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const Q=new URLSearchParams(location.search);
+// India or not is read from the phone's own clock setting. Nothing is sent anywhere. ?cur=usd forces a price for pictures.
+let cur=Q.get('cur')||(/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)?'inr':'usd');
+const ask=$('#ask'),zoom=$('#zoom');
+
+// the two packs: the chosen one is lit
+const WAYS={guide:"Get 7 days for",both:"Get 30 days for"};
+let way=Q.get('way')==='guide'?'guide':'both';   // ?way=guide shows the workbook-only choice, for a picture of the page
+function pick(k){
+  way=k;$$('.way').forEach(b=>b.setAttribute('aria-checked',b.dataset.way===k));
+  $('#pk-more').classList.toggle('off',k!=='both');   // “The next 30 days” goes dark when it is not in the pack
+  $('#way-l').textContent=WAYS[k];$('#way-p').textContent=SHOP[cur][k];
+}
+function show(c){
+  cur=SHOP[c]?c:'inr';const s=SHOP[cur];
+  $$('[data-p]').forEach(e=>e.textContent=s[e.dataset.p]);
+  $$('[data-how]').forEach(e=>e.textContent=s.how);
+  pick(way);
+  $('#cur').textContent=cur==='inr'?'Paying from outside India? See prices in dollars.':'Paying from India? See prices in rupees.';
+}
+function go(pack){
+  const u=SHOP[cur].pay[pack];
+  if(u){location.href=u;return}
+  if(ask.open)ask.close();
+  $('#msg').textContent='The checkout is not connected yet.';$('#msg').scrollIntoView({block:'center'});
+}
+$$('[data-pay]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.pay)));
+$$('.way').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.way)));
+$('#way-go').addEventListener('click',()=>go(way));
+// the first-screen button, the last button and the bar ask the one question first: add the next 30 days?
+$$('[data-ask]').forEach(b=>b.addEventListener('click',()=>ask.showModal?ask.showModal():go('guide')));
+ask.addEventListener('click',e=>{if(e.target===ask||e.target.closest('[data-close]'))ask.close()});
+$('#cur').addEventListener('click',()=>show(cur==='inr'?'usd':'inr'));
+show(cur);
+if(Q.has('ask'))ask.showModal();   // ?ask opens the question, for a picture of the page
+
+// a day's two real pages, opened large; tap anywhere or the cross to close
+$$('.card').forEach(c=>c.addEventListener('click',()=>{
+  const pg=zoom.querySelector('.pg');pg.textContent='';
+  c.dataset.pages.split(' ').forEach((src,i)=>{const im=new Image();im.src=src;im.width=720;im.height=1280;im.alt=c.querySelector('strong').textContent+', page '+(i+1);pg.appendChild(im)});
+  if(zoom.showModal){zoom.showModal();zoom.scrollTop=0}else window.open(c.dataset.pages.split(' ')[0])}));
+zoom.addEventListener('click',()=>zoom.close());
+
+// the bar: shown once the first button has scrolled away, hidden while the prices or the last button are on screen
+const bar=$('#bar'),seen=new Set();
+if(Q.has('bar'))bar.classList.add('on');   // ?bar keeps the bar up, for a picture of the page
+else if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));
+    const on=!seen.size&&scrollY>200;bar.classList.toggle('on',on);bar.querySelector('button').tabIndex=on?0:-1});
+  $$('.hero .btn,#box,.last .btn').forEach(b=>io.observe(b));
+}
+addEventListener('load',async()=>{try{await document.fonts.ready}catch(e){}document.documentElement.dataset.h=Math.ceil(document.documentElement.scrollHeight)});
+</script>
+</body>
+</html>
