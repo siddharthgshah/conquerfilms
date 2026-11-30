@@ -323,10 +323,10 @@ footer p a{color:var(--ivory-text);text-decoration:underline;text-underline-offs
 // The dollar figures are round on purpose: Topmate has no fixed dollar price. It charges a percentage of the rupee price
 // in the buyer's own currency (set on each product under Advanced > Country based pricing: 470% and 500%).
 // guide = the 7-day workbook, both = workbook + “The next 30 days”, more = both minus guide.
-// "pay" holds the checkout link for each pack.
+// "pay" holds the checkout link for each pack. The /pay ending opens Topmate's payment screen directly and skips its product page (one tap fewer).
 const SHOP={
-  inr:{guide:"₹99",  both:"₹149",  more:"₹50", how:"One payment by UPI.",  pay:{guide:"https://topmate.io/conquer_films/2432281",both:"https://topmate.io/conquer_films/2432284"}},
-  usd:{guide:"$5",    both:"$8",    more:"$3",  how:"One payment by card, charged in your currency at about this price.", pay:{guide:"https://topmate.io/conquer_films/2432281",both:"https://topmate.io/conquer_films/2432284"}}};
+  inr:{guide:"₹99",  both:"₹149",  more:"₹50", how:"One payment by UPI.",  pay:{guide:"https://topmate.io/conquer_films/2432281/pay",both:"https://topmate.io/conquer_films/2432284/pay"}},
+  usd:{guide:"$5",    both:"$8",    more:"$3",  how:"One payment by card, charged in your currency at about this price.", pay:{guide:"https://topmate.io/conquer_films/2432281/pay",both:"https://topmate.io/conquer_films/2432284/pay"}}};
 
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const Q=new URLSearchParams(location.search);
