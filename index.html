@@ -123,8 +123,6 @@ h1{margin-top:8px;font-size:clamp(44px,calc(var(--w)*.128),64px);line-height:1.0
 #box+.fine{margin-top:16px;text-align:center}
 .msg{margin-top:12px;font-size:15px;color:var(--gold-hi);text-align:center}
 .msg:empty{display:none}
-.where{margin-top:6px;text-align:center}
-.where button{min-height:44px;font-size:14px;color:var(--gold)}
 
 /* questions */
 .qa{margin-top:30px;border-top:1px solid var(--hair);text-align:left}
@@ -272,7 +270,6 @@ footer p a{color:var(--ivory-text);text-decoration:underline;text-underline-offs
   </div>
   <p class="fine"><span data-how>One payment by UPI.</span> The download link reaches your email as soon as you pay.</p>
   <p class="msg" id="msg" role="status"></p>
-  <p class="where"><button id="cur" type="button"></button></p>
 </section>
 
 <section class="sec pad">
@@ -331,6 +328,7 @@ const SHOP={
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const Q=new URLSearchParams(location.search);
 // India or not is read from the phone's own clock setting. Nothing is sent anywhere. ?cur=usd forces a price for pictures.
+// There is no visible switch between the two (removed 7 Dec 2026): it showed visitors abroad the rupee price.
 let cur=Q.get('cur')||(/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)?'inr':'usd');
 const ask=$('#ask'),zoom=$('#zoom');
 
@@ -347,7 +345,6 @@ function show(c){
   $$('[data-p]').forEach(e=>e.textContent=s[e.dataset.p]);
   $$('[data-how]').forEach(e=>e.textContent=s.how);
   pick(way);
-  $('#cur').textContent=cur==='inr'?'Paying from outside India? See prices in dollars.':'Paying from India? See prices in rupees.';
 }
 function go(pack){
   const u=SHOP[cur].pay[pack];
@@ -361,7 +358,6 @@ $('#way-go').addEventListener('click',()=>go(way));
 // the first-screen button, the last button and the bar ask the one question first: add the next 30 days?
 $$('[data-ask]').forEach(b=>b.addEventListener('click',()=>ask.showModal?ask.showModal():go('guide')));
 ask.addEventListener('click',e=>{if(e.target===ask||e.target.closest('[data-close]'))ask.close()});
-$('#cur').addEventListener('click',()=>show(cur==='inr'?'usd':'inr'));
 show(cur);
 if(Q.has('ask'))ask.showModal();   // ?ask opens the question, for a picture of the page
 
